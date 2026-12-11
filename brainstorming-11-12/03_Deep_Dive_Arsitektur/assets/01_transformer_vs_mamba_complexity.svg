@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1120" height="620" rx="14" fill="#f8fafc"/>
+
+  <!-- Title -->
+  <text x="560" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">
+    Perbandingan Visual: Mengapa Transformer O(N²) sedangkan Mamba O(N)?
+  </text>
+  <text x="560" y="62" text-anchor="middle" font-size="13.5" fill="#475569">
+    N = panjang sekuens (jumlah token teks atau jumlah patch gambar) | d = ukuran dimensi fitur / state
+  </text>
+
+  <!-- LEFT PANEL: TRANSFORMER -->
+  <rect x="24" y="82" width="524" height="310" rx="12" fill="#ffffff" stroke="#fecaca" stroke-width="2"/>
+  <rect x="24" y="82" width="524" height="42" rx="12" fill="#fef2f2"/>
+  <rect x="24" y="112" width="524" height="12" fill="#fef2f2"/>
+  <text x="286" y="109" text-anchor="middle" font-size="16" font-weight="700" fill="#b91c1c">
+    TRANSFORMER — Self-Attention: O(N²)
+  </text>
+
+  <!-- All-to-all graph (N=5 tokens) -->
+  <text x="155" y="146" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">1. Setiap token membandingkan diri ke SEMUA token</text>
+  <!-- Edges (all pairs) -->
+  <g stroke="#fca5a5" stroke-width="1.6" fill="none">
+    <path d="M 55 182 Q 155 152 255 182"/>
+    <path d="M 55 182 Q 130 162 205 182"/>
+    <path d="M 55 182 Q 105 168 155 182"/>
+    <path d="M 105 182 Q 180 158 255 182"/>
+    <path d="M 105 182 Q 155 168 205 182"/>
+    <path d="M 155 182 Q 205 168 255 182"/>
+    <line x1="55" y1="192" x2="255" y2="192"/>
+  </g>
+  <!-- Lower arcs -->
+  <g stroke="#ef4444" stroke-width="1.4" opacity="0.65" fill="none">
+    <path d="M 55 202 Q 155 236 255 202"/>
+    <path d="M 105 202 Q 180 226 255 202"/>
+    <path d="M 55 202 Q 130 224 205 202"/>
+  </g>
+  <!-- Token Nodes -->
+  <g font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">
+    <circle cx="55" cy="192" r="16" fill="#dc2626"/><text x="55" y="196">x₁</text>
+    <circle cx="105" cy="192" r="16" fill="#dc2626"/><text x="105" y="196">x₂</text>
+    <circle cx="155" cy="192" r="16" fill="#dc2626"/><text x="155" y="196">x₃</text>
+    <circle cx="205" cy="192" r="16" fill="#dc2626"/><text x="205" y="196">x₄</text>
+    <circle cx="255" cy="192" r="16" fill="#dc2626"/><text x="255" y="196">x₅</text>
+  </g>
+  <text x="155" y="246" text-anchor="middle" font-size="11.5" fill="#991b1b">
+    5 token = 25 pasangan | 10.000 token = 100.000.000 pasangan!
+  </text>
+
+  <!-- N x N Attention Matrix -->
+  <text x="415" y="146" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">2. Matriks QKᵀ (N × N)</text>
+  <g transform="translate(350, 158)">
+    <!-- 5x5 grid -->
+    <rect x="0" y="0" width="24" height="24" fill="#ef4444" stroke="#fff"/><rect x="24" y="0" width="24" height="24" fill="#fca5a5" stroke="#fff"/><rect x="48" y="0" width="24" height="24" fill="#fecaca" stroke="#fff"/><rect x="72" y="0" width="24" height="24" fill="#fee2e2" stroke="#fff"/><rect x="96" y="0" width="24" height="24" fill="#fecaca" stroke="#fff"/>
+    <rect x="0" y="24" width="24" height="24" fill="#fca5a5" stroke="#fff"/><rect x="24" y="24" width="24" height="24" fill="#ef4444" stroke="#fff"/><rect x="48" y="24" width="24" height="24" fill="#fca5a5" stroke="#fff"/><rect x="72" y="24" width="24" height="24" fill="#fecaca" stroke="#fff"/><rect x="96" y="24" width="24" height="24" fill="#fee2e2" stroke="#fff"/>
+    <rect x="0" y="48" width="24" height="24" fill="#fecaca" stroke="#fff"/><rect x="24" y="48" width="24" height="24" fill="#fca5a5" stroke="#fff"/><rect x="48" y="48" width="24" height="24" fill="#dc2626" stroke="#fff"/><rect x="72" y="48" width="24" height="24" fill="#fca5a5" stroke="#fff"/><rect x="96" y="48" width="24" height="24" fill="#fecaca" stroke="#fff"/>
+    <rect x="0" y="72" width="24" height="24" fill="#fee2e2" stroke="#fff"/><rect x="24" y="72" width="24" height="24" fill="#fecaca" stroke="#fff"/><rect x="48" y="72" width="24" height="24" fill="#fca5a5" stroke="#fff"/><rect x="72" y="72" width="24" height="24" fill="#ef4444" stroke="#fff"/><rect x="96" y="72" width="24" height="24" fill="#fca5a5" stroke="#fff"/>
+    <rect x="0" y="96" width="24" height="24" fill="#fecaca" stroke="#fff"/><rect x="24" y="96" width="24" height="24" fill="#fee2e2" stroke="#fff"/><rect x="48" y="96" width="24" height="24" fill="#fecaca" stroke="#fff"/><rect x="72" y="96" width="24" height="24" fill="#fca5a5" stroke="#fff"/><rect x="96" y="96" width="24" height="24" fill="#ef4444" stroke="#fff"/>
+    <text x="60" y="136" text-anchor="middle" font-size="11.5" font-weight="600" fill="#991b1b">Ukuran tumbuh kuadratik: N²</text>
+  </g>
+
+  <!-- Summary bullets Left -->
+  <rect x="42" y="308" width="488" height="70" rx="8" fill="#fff5f5" stroke="#fecaca"/>
+  <text x="56" y="328" font-size="12" fill="#7f1d1d"><tspan font-weight="700">• LinAlg:</tspan> Perkalian (N×d)·(d×N) menghasilkan matriks skor (N×N).</text>
+  <text x="56" y="348" font-size="12" fill="#7f1d1d"><tspan font-weight="700">• Memori Inferensi (KV-Cache):</tspan> O(N) — makin panjang kalimat, RAM makin penuh.</text>
+  <text x="56" y="368" font-size="12" fill="#7f1d1d"><tspan font-weight="700">• Keunggulan:</tspan> Ingatan "fotografis" — bisa langsung lompat melihat token mana saja!</text>
+
+  <!-- RIGHT PANEL: MAMBA -->
+  <rect x="572" y="82" width="524" height="310" rx="12" fill="#ffffff" stroke="#99f6e4" stroke-width="2"/>
+  <rect x="572" y="82" width="524" height="42" rx="12" fill="#f0fdfa"/>
+  <rect x="572" y="112" width="524" height="12" fill="#f0fdfa"/>
+  <text x="834" y="109" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">
+    MAMBA — Selective State Space Model (SSM): O(N)
+  </text>
+
+  <text x="834" y="146" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">
+    Setiap token hanya memperbarui 1 "Rangkuman Memori" (Hidden State hₜ) berukuran TETAP!
+  </text>
+
+  <!-- Linear chain of hidden states -->
+  <!-- State boxes -->
+  <g font-size="12" font-weight="700" text-anchor="middle">
+    <!-- h1 -->
+    <rect x="605" y="168" width="66" height="40" rx="8" fill="#0d9488"/>
+    <text x="638" y="193" fill="#ffffff">h₁</text>
+    <!-- h2 -->
+    <rect x="705" y="168" width="66" height="40" rx="8" fill="#0d9488"/>
+    <text x="738" y="193" fill="#ffffff">h₂</text>
+    <!-- h3 -->
+    <rect x="805" y="168" width="66" height="40" rx="8" fill="#0d9488"/>
+    <text x="838" y="193" fill="#ffffff">h₃</text>
+    <!-- h4 -->
+    <rect x="905" y="168" width="66" height="40" rx="8" fill="#0d9488"/>
+    <text x="938" y="193" fill="#ffffff">h₄</text>
+    <!-- h5 -->
+    <rect x="1005" y="168" width="66" height="40" rx="8" fill="#0f766e"/>
+    <text x="1038" y="193" fill="#ffffff">h₅</text>
+  </g>
+  <!-- Horizontal arrows between states -->
+  <g stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrowTeal)">
+    <line x1="671" y1="188" x2="701" y2="188"/>
+    <line x1="771" y1="188" x2="801" y2="188"/>
+    <line x1="871" y1="188" x2="901" y2="188"/>
+    <line x1="971" y1="188" x2="1001" y2="188"/>
+  </g>
+
+  <!-- Input tokens feeding up -->
+  <g font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">
+    <circle cx="638" cy="252" r="15" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/><text x="638" y="256">x₁</text>
+    <circle cx="738" cy="252" r="15" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/><text x="738" y="256">x₂</text>
+    <circle cx="838" cy="252" r="15" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/><text x="838" y="256">x₃</text>
+    <circle cx="938" cy="252" r="15" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/><text x="938" y="256">x₄</text>
+    <circle cx="1038" cy="252" r="15" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/><text x="1038" y="256">x₅</text>
+  </g>
+  <g stroke="#0d9488" stroke-width="2" marker-end="url(#arrowTeal)">
+    <line x1="638" y1="237" x2="638" y2="212"/>
+    <line x1="738" y1="237" x2="738" y2="212"/>
+    <line x1="838" y1="237" x2="838" y2="212"/>
+    <line x1="938" y1="237" x2="938" y2="212"/>
+    <line x1="1038" y1="237" x2="1038" y2="212"/>
+  </g>
+  <text x="834" y="290" text-anchor="middle" font-size="11.5" fill="#115e59" font-weight="600">
+    5 token = 5 langkah | 10.000 token = 10.000 langkah (TIDAK ADA matriks N×N!)
+  </text>
+
+  <!-- Summary bullets Right -->
+  <rect x="590" y="308" width="488" height="70" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="604" y="328" font-size="12" fill="#134e4a"><tspan font-weight="700">• LinAlg:</tspan> Update vektor state: hₜ = Āₜ·hₜ₋₁ + B̄ₜ·xₜ (ukuran hₜ tetap konstan!).</text>
+  <text x="604" y="348" font-size="12" fill="#134e4a"><tspan font-weight="700">• Memori Inferensi:</tspan> O(1) per token — konstan walau sekuens 1 juta token!</text>
+  <text x="604" y="368" font-size="12" fill="#134e4a"><tspan font-weight="700">• Trade-off:</tspan> Semua info masa lalu harus muat di rangkuman hₜ (kompresi selektif).</text>
+
+  <!-- BOTTOM PANEL: SCALING GRAPH -->
+  <rect x="24" y="410" width="1072" height="190" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="560" y="436" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+    Grafik Pertumbuhan Biaya Komputasi (Jumlah Operasi vs Panjang Sekuens N)
+  </text>
+
+  <!-- Axes -->
+  <g stroke="#64748b" stroke-width="1.5">
+    <line x1="100" y1="562" x2="640" y2="562"/>
+    <line x1="100" y1="454" x2="100" y2="562"/>
+  </g>
+  <!-- Gridlines -->
+  <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4">
+    <line x1="100" y1="535" x2="640" y2="535"/>
+    <line x1="100" y1="508" x2="640" y2="508"/>
+    <line x1="100" y1="481" x2="640" y2="481"/>
+  </g>
+  <!-- X-axis labels -->
+  <g font-size="11" fill="#475569" text-anchor="middle">
+    <text x="100" y="578">0</text>
+    <text x="235" y="578">N = 4.096</text>
+    <text x="370" y="578">N = 8.192</text>
+    <text x="505" y="578">N = 12.288</text>
+    <text x="640" y="578">N = 16.384</text>
+    <text x="370" y="594" font-weight="600" fill="#1e293b">Panjang Sekuens (N)</text>
+  </g>
+  <!-- Y-axis label -->
+  <text x="64" y="512" font-size="11" font-weight="600" fill="#1e293b" text-anchor="middle" transform="rotate(-90 64 512)">Operasi Relatif</text>
+
+  <!-- Quadratic curve: Transformer O(N^2) -->
+  <path d="M 100 562 Q 380 558 640 456" fill="none" stroke="#dc2626" stroke-width="3.5"/>
+  <circle cx="640" cy="456" r="5" fill="#dc2626"/>
+  <text x="550" y="468" font-size="12" font-weight="700" fill="#dc2626">Transformer O(N²)</text>
+
+  <!-- Linear curve: Mamba O(N) -->
+  <line x1="100" y1="562" x2="640" y2="532" stroke="#0d9488" stroke-width="3.5"/>
+  <circle cx="640" cy="532" r="5" fill="#0d9488"/>
+  <text x="562" y="524" font-size="12" font-weight="700" fill="#0f766e">Mamba O(N)</text>
+
+  <!-- Numeric Concrete Box on right of graph -->
+  <rect x="680" y="452" width="394" height="130" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="877" y="474" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Hitungan Nyata (Intuisi DSA)</text>
+  <text x="696" y="498" font-size="12" fill="#334155">Jika panjang sekuens N naik <tspan font-weight="700">10× lipat</tspan>:</text>
+  <text x="696" y="520" font-size="12" fill="#b91c1c">• <tspan font-weight="700">Transformer O(N²):</tspan> biaya naik <tspan font-weight="700">100× lipat</tspan> (cepat OOM!)</text>
+  <text x="696" y="542" font-size="12" fill="#0f766e">• <tspan font-weight="700">Mamba O(N):</tspan> biaya cuma naik <tspan font-weight="700">10× lipat</tspan> (hemat VRAM!)</text>
+  <text x="696" y="566" font-size="11.5" fill="#475569">Contoh gambar 1024×1024 (patch 16×16) → N = 4.096 patch.</text>
+</svg>
